@@ -76,10 +76,14 @@ ioreg -p IOUSB
 
 Review the output before sharing: it can identify unrelated attached devices. On the research Mac, `SPUSBDataType` alone did not provide the useful tree.
 
-## Test pads: no pinout yet
+## Test pads: candidate UART mapping, not yet verified
 
-Readable labels include `TP8`–`TP21` and `TP23`–`TP25`. No photograph labels a pad TX, RX, GND, VCC, reset or boot mode. **The TP8–TP11 arrangement is not a proven UART header.**
+Readable labels include `TP8`–`TP21` and `TP23`–`TP25`. A contributor, [Maximilian Rest](https://maximilian.rest), supplied annotated board photographs that identify `TP12` as `UART_LOG_RXD` and `TP13` as `UART_LOG_TXD`. This is a visual annotation, not a continuity, voltage or signal measurement. The underside photograph is mirrored; do not infer physical left/right from it.
 
-A safe next investigation is ground/continuity mapping with power disconnected, then powered voltage and signal measurements by someone equipped to do them. Do not connect a 3.3 V or 5 V serial adapter based on appearance. Start receive-only with a voltage-matched input and shared ground after identifying the signals; leave adapter VCC and TX disconnected. Never use RS-232 voltage levels or bridge unknown pads.
+Sanitized evidence: [Stream210 reference](../images/stream210-uart-debug-reference.png), [Atonemo overlay](../images/atonemo-uart-pads-overlay.png) and [Atonemo underside annotation](../images/atonemo-uart-pads-underside-annotated.png).
+
+The candidate mapping still requires ground/continuity mapping with power disconnected, followed by powered voltage and signal measurements. If those checks confirm the annotation, use a USB-UART adapter with genuine 3.3 V I/O, such as an FT232R/FT231X or CP2102N board. A board labelled “3.3 V” may describe its supply rather than its signal levels; if the pads measure 1.8 V, use a matching adapter or proper level shifter.
+
+For the first receive-only test: connect adapter GND to confirmed board GND and adapter RX to the suspected board TXD at `TP13`; leave adapter TX and VCC disconnected. Never use RS-232/RS-485 voltage levels, a 5 V TTL adapter, or bridge unknown pads. Do not publish this as a pinout until continuity, logic voltage, signal direction and receive-only boot output are documented.
 
 See the [investigation plan](investigation.md) for the required evidence before publishing a pinout.

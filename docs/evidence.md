@@ -19,8 +19,13 @@ This repository is a curated research record, not the original conversation tran
 | `data/capture-summary.json` | Passive-capture statistics, starting baseline, DNS/SNI aggregate, limitations and private-source SHA-256 inventory. Not packet payloads. |
 | `data/setup-update-observation-2026-11-17.json` | Sanitized whole-bridge setup observation: mDNS `_atonemo`, Atonemo CDN DNS/TLS timing, packet count and interpretation limits. Phone/radio identifiers, raw capture and TLS payloads excluded. |
 | `images/board-underside.png` | Cropped/resized owner photograph showing numbered test pads. |
+| `images/stream210-uart-debug-reference.png` | Cropped contributor-supplied reference image showing the Stream210 UART debug-header annotations. |
+| `images/atonemo-uart-pads-overlay.png` | Cropped contributor-supplied Atonemo board/module overlay marking the candidate UART signals. |
+| `images/atonemo-uart-pads-underside-annotated.png` | Cropped contributor-supplied underside image marking the candidate Atonemo test pads. |
 
-The PNGs were rebuilt from pixel data using only `IHDR`, `IDAT` and `IEND` chunks; no source metadata or original thumbnail is embedded. Original photographs are not included.
+The repository image evidence consists of cropped/resized derivatives; original photographs and private correspondence are not included.
+
+The candidate UART mapping was supplied by Maximilian Rest ([maximilian.rest](https://maximilian.rest)) in annotated photographs. The committed derivatives above retain the annotations while excluding the private email screenshot and visible QR/serial areas. The mapping remains an unverified lead rather than repository-measured evidence.
 
 ## Private sources
 
